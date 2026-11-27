@@ -5,6 +5,7 @@ title: "ADFR-IoTFlow-V1"
 authors:
   - family-names: Nugroho
     given-names: Fifto
-  - given-names: "Hadhrami Ab Ghani"
+  - family-names: "Ab Ghani"
+    given-names: Hadhrami
 version: "1.0"
 license: CC-BY-4.0
