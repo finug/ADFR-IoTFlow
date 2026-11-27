@@ -1,5 +1,5 @@
 # ADFR-IoTFlow: A Controlled Benchmark for HTTP Intrusion Detection
-Dataset DOI: [10.5281/zenodo.24601995](https://doi.org/10.5281/zenodo.24601995) (reserved; the dataset record has not been published).
+Dataset DOI: [10.5281/zenodo.24601995](https://doi.org/10.5281/zenodo.24601995).
 
 **Dataset creators**
 
