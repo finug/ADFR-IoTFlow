@@ -31,7 +31,7 @@ The benchmark covers scripted HTTP traffic in one controlled client-relay-origin
 
 ## Collection and interpretation
 
-Traffic was generated in a controlled client–relay–origin lab. Packet capture and Suricata EVE telemetry supported flow verification. The development split uses the corrected URL-attribute session in place of its original recording. The split tables contain 24,928 transactions from 188 sessions. The row index is a join key within a session. Treat sessions and blocks as grouping units for analysis, and use scenario and family for stratified reporting. Mixed sessions include Benign traffic.
+Traffic was generated in a controlled clientÃ¢â‚¬â€œrelayÃ¢â‚¬â€œorigin lab. Packet capture and Suricata EVE telemetry supported flow verification. The development split uses the corrected URL-attribute session in place of its original recording. The split tables contain 24,928 transactions from 188 sessions. The row index is a join key within a session. Treat sessions and blocks as grouping units for analysis, and use scenario and family for stratified reporting. Mixed sessions include Benign traffic.
 
 M0 fields describe packet counts, IPv4 byte totals, packet-size bins, and the elapsed duration in seconds. HTTP extension fields describe the decoded query values and observed response. The reflection flag checks whether a nonempty decoded query value appears in the response. The per-transaction identity parameter is omitted from these measurements. For M1, response_length_delta is the downstream response body length minus the origin-side response body length, in bytes. response_observed_differs is 1 when the two bodies differ, and 0 otherwise. Legitimate relay transformations can also make this flag 1.
 
@@ -57,7 +57,22 @@ This release supports analysis using the exported features and supplied grouping
 
 ## Reproduce the reference results
 
-Download [ADFR-IoTFlow-V1-reproduction.zip](ADFR-IoTFlow-V1-reproduction.zip) alongside the feature ZIP. Extract the companion and follow its README. The script reads the feature ZIP directly and checks its member hashes before using the data. It reproduces the reference point estimates and score and decision checksums for ten configurations. The archived confidence intervals and raw-capture replay fall outside this companion's scope.
+The separate reproduction companion, `ADFR-IoTFlow-V1-reproduction.zip`, is provided alongside the feature ZIP in the [ADFR-IoTFlow repository](https://github.com/finug/ADFR-IoTFlow) and the corresponding Zenodo deposit. It is not bundled inside the feature ZIP. Repository access and Zenodo file access are managed separately; access to one does not automatically grant access to the other. Obtain both archives from a location for which you have permission.
+
+Obtain the feature ZIP and the reproduction companion from the authorised download locations. Verify each file against the `SHA256SUMS.txt` supplied at its download location. Keep `ADFR-IoTFlow-V1.zip` unextracted, and extract the companion beside it:
+
+```text
+work/
+  ADFR-IoTFlow-V1.zip
+  ADFR-IoTFlow-V1-reproduction/
+    reproduce.py
+    requirements.txt
+    model_config.json
+    reference_metrics.csv
+    reference_results.json
+```
+
+Follow the companion README for environment requirements and commands. The script checks the feature ZIP member hashes before fitting and scoring. It reproduces reference point estimates and score and decision digests for ten configurations; archived confidence intervals, original trained checkpoints, and raw-capture replay are outside this companion's scope. Exact floating-point agreement depends on the software build and hardware.
 
 ## Licence
 
@@ -68,7 +83,7 @@ Dataset creators: Fifto Nugroho and Hadhrami Ab Ghani.
 
 This licence covers the feature and label tables, session table, feature schema, and documentation included in this archive.
 
-The separate reproduction software package is outside the scope of this notice.
+The separate reproduction code and its software documentation are licensed under MIT, as specified in the reproduction package. The MIT licence does not replace the dataset CC BY 4.0 licence. Third-party dependencies retain their own licences.
 
 ## Suggested citation
 

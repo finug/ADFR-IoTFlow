@@ -1,7 +1,7 @@
 # Licensing scope
 
-The feature dataset and the sanitized PCAP sample package are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0), as specified in each package's license notice.
+Dataset: CC BY 4.0. The feature dataset and sanitised PCAP sample package are covered by their respective CC BY 4.0 notices.
 
-The separate reproduction software package is not covered by the dataset license. No software license has been assigned here; its inclusion does not grant an additional software license.
+Code: MIT. The reproduction code and its software documentation are covered by LICENSE-CODE.txt and the LICENSE.txt included inside the reproduction package. This software licence does not replace the dataset licence. Third-party dependencies retain their own licences.
 
 Creators: Fifto Nugroho and Hadhrami Ab Ghani.
