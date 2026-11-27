@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it using the metadata below."
+type: dataset
+title: "ADFR-IoTFlow-V1"
+authors:
+  - family-names: Nugroho
+    given-names: Fifto
+  - given-names: "Hadhrami Ab Ghani"
+version: "1.0"
+license: CC-BY-4.0

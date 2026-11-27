@@ -1,0 +1,8 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Dataset creators: Fifto Nugroho and Hadhrami Ab Ghani.
+
+This licence covers the feature and label tables, session table, feature schema, and documentation included in this archive.
+
+The separate reproduction software package is outside the scope of this notice.
