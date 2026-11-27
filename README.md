@@ -31,7 +31,7 @@ The benchmark covers scripted HTTP traffic in one controlled client-relay-origin
 
 ## Collection and interpretation
 
-Traffic was generated in a controlled clientÃ¢â‚¬â€œrelayÃ¢â‚¬â€œorigin lab. Packet capture and Suricata EVE telemetry supported flow verification. The development split uses the corrected URL-attribute session in place of its original recording. The split tables contain 24,928 transactions from 188 sessions. The row index is a join key within a session. Treat sessions and blocks as grouping units for analysis, and use scenario and family for stratified reporting. Mixed sessions include Benign traffic.
+Traffic was generated in a controlled client–relay–origin lab. Packet capture and Suricata EVE telemetry supported flow verification. The development split uses the corrected URL-attribute session in place of its original recording. The split tables contain 24,928 transactions from 188 sessions. The row index is a join key within a session. Treat sessions and blocks as grouping units for analysis, and use scenario and family for stratified reporting. Mixed sessions include Benign traffic.
 
 M0 fields describe packet counts, IPv4 byte totals, packet-size bins, and the elapsed duration in seconds. HTTP extension fields describe the decoded query values and observed response. The reflection flag checks whether a nonempty decoded query value appears in the response. The per-transaction identity parameter is omitted from these measurements. For M1, response_length_delta is the downstream response body length minus the origin-side response body length, in bytes. response_observed_differs is 1 when the two bodies differ, and 0 otherwise. Legitimate relay transformations can also make this flag 1.
 
