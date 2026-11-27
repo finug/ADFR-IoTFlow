@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this dataset, please cite it using the metadata below."
 type: dataset
-title: "ADFR-IoTFlow-V1"
+title: "ADFR-IoTFlow: A Controlled Benchmark for HTTP Intrusion Detection"
 authors:
   - family-names: Nugroho
     given-names: Fifto

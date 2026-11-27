@@ -1,5 +1,4 @@
-# ADFR-IoTFlow-V1
-
+# ADFR-IoTFlow: A Controlled Benchmark for HTTP Intrusion Detection
 Dataset DOI: [10.5281/zenodo.24601995](https://doi.org/10.5281/zenodo.24601995) (reserved; the dataset record has not been published).
 
 **Dataset creators**
@@ -70,3 +69,7 @@ Dataset creators: Fifto Nugroho and Hadhrami Ab Ghani.
 This licence covers the feature and label tables, session table, feature schema, and documentation included in this archive.
 
 The separate reproduction software package is outside the scope of this notice.
+
+## Suggested citation
+
+Nugroho, F., & Ab Ghani, H. (2026). *ADFR-IoTFlow: A Controlled Benchmark for HTTP Intrusion Detection* (Version 1.0) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.24601995
