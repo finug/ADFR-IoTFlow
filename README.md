@@ -1,5 +1,7 @@
 # ADFR-IoTFlow-V1
 
+Dataset DOI: [10.5281/zenodo.24601995](https://doi.org/10.5281/zenodo.24601995) (reserved; the dataset record has not been published).
+
 **Dataset creators**
 
 Fifto Nugroho and Hadhrami Ab Ghani
