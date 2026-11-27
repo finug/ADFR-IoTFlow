@@ -1,16 +1,26 @@
 cff-version: 1.2.0
-message: "If you use this dataset, please cite it using the metadata below."
+message: If you use this dataset, please cite it using the metadata below.
 type: dataset
-title: "ADFR-IoTFlow: A Controlled Benchmark for HTTP Intrusion Detection"
-authors:
-  - family-names: Nugroho
-    given-names: Fifto
-    orcid: "https://orcid.org/0000-0002-4691-4233"
-    affiliation: "Faculty of Computer Science, Universitas Bung Karno, Jakarta, Indonesia"
-  - family-names: "Ab Ghani"
-    given-names: Hadhrami
-    orcid: "https://orcid.org/0000-0002-7648-8108"
-    affiliation: "Faculty of Data Science and Computing; Institute of Artificial Intelligence and Big Data, Universiti Malaysia Kelantan, Kota Bharu, Malaysia"
-version: "1.0"
-doi: "10.5281/zenodo.24601995"
+title: 'ADFR-IoTFlow: A Controlled Benchmark for HTTP Intrusion Detection'
+authors: &id001
+- family-names: Nugroho
+  given-names: Fifto
+  orcid: https://orcid.org/0000-0002-4691-4233
+  affiliation: Faculty of Computer Science, Universitas Bung Karno, Jakarta, Indonesia
+- family-names: Ab Ghani
+  given-names: Hadhrami
+  orcid: https://orcid.org/0000-0002-7648-8108
+  affiliation: Faculty of Data Science and Computing; Institute of Artificial Intelligence
+    and Big Data, Universiti Malaysia Kelantan, Kota Bharu, Malaysia
+version: '1.0'
+doi: 10.5281/zenodo.24601995
 license: CC-BY-4.0
+preferred-citation:
+  type: data
+  title: 'ADFR-IoTFlow: A Controlled Benchmark for HTTP Intrusion Detection'
+  authors: *id001
+  year: 2026
+  version: '1.0'
+  doi: 10.5281/zenodo.24601995
+  publisher:
+    name: Zenodo
