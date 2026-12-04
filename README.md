@@ -25,13 +25,13 @@ The labels identify controlled transaction scenarios and were checked against pa
 - `XSS` identifies the scripted HTTP reflection case in its specified response context. The observation establishes reflection. Browser execution was outside the measurement scope.
 - `MITM` identifies controlled unauthorised response substitution at the HTTP relay. Legitimate response transformations can also change the body observed downstream.
 
-The benchmark covers scripted HTTP traffic in one controlled client-relay-origin lab. The separate 256-session MITM replay study has its own cohort.
+The benchmark covers scripted HTTP traffic in one controlled client-relay-origin lab.
 
-`SHA256SUMS.txt` records the checksums of all other members of this archive.
+`SHA256SUMS.txt` at the distribution root lists the seven ZIP archives and the other top-level documentation files. Each ZIP also contains its own member checksums.
 
 ## Collection and interpretation
 
-Traffic was generated in a controlled client–relay–origin lab. Packet capture and Suricata EVE telemetry supported flow verification. The development split uses the corrected URL-attribute session in place of its original recording. The split tables contain 24,928 transactions from 188 sessions. The row index is a join key within a session. Treat sessions and blocks as grouping units for analysis, and use scenario and family for stratified reporting. Mixed sessions include Benign traffic.
+Traffic was generated in a controlled client-relay-origin lab. Packet capture and Suricata EVE telemetry supported flow verification. The development split uses the corrected URL-attribute session in place of its original recording. The split tables contain 24,928 transactions from 188 sessions. The row index is a join key within a session. Treat sessions and blocks as grouping units for analysis, and use scenario and family for stratified reporting. Mixed sessions include Benign traffic.
 
 M0 fields describe packet counts, IPv4 byte totals, packet-size bins, and the elapsed duration in seconds. HTTP extension fields describe the decoded query values and observed response. The reflection flag checks whether a nonempty decoded query value appears in the response. The per-transaction identity parameter is omitted from these measurements. For M1, response_length_delta is the downstream response body length minus the origin-side response body length, in bytes. response_observed_differs is 1 when the two bodies differ, and 0 otherwise. Legitimate relay transformations can also make this flag 1.
 
@@ -53,13 +53,27 @@ At the frozen operating points, all nine learned configurations had an observed 
 
 The direct-mismatch control used binary scores in {0, 1} and a frozen decision rule requiring a score strictly greater than 1. Consequently, it generated zero alerts and zero recall at that operating point.
 
-This release supports analysis using the exported features and supplied grouping metadata. Packet reconstruction, capture-based label re-verification, and exact replay of the original trained checkpoints require additional artifacts that are not included in the feature archive.
+## Supporting archives
+
+The supporting archives complete the packet evidence and reproducibility materials for the existing 188-session dataset. They introduce no new sessions and do not alter the data, labels, dataset splits, feature values or reported benchmark results.
+
+| Archive | Contents |
+|---|---|
+| `ADFR-IoTFlow-V1.zip` | Feature and label tables for 188 sessions, schema and session metadata |
+| `ADFR-IoTFlow-V1-PCAP-samples.zip` | Five sanitized PCAP/EVE examples and mapping |
+| `ADFR-IoTFlow-V1-reproduction.zip` | Original-checkpoint evaluation and optional refitting from feature tables |
+| `ADFR_IoTFlow_Raw_188.zip` | Complete 188-session PCAP/EVE/mappings and frozen reference bundle |
+| `ADFR_IoTFlow_S1_Feature_Extraction.zip` | Five-example packet-to-feature extraction code and reference rows |
+| `ADFR_IoTFlow_S2_Interval_Analysis.zip` | Block counts, interval analysis and retrospective XSS diagnostic |
+| `ADFR_IoTFlow_S3_Full_Replay_Code.zip` | Full packet-to-feature replay from the complete data ZIP; legacy encrypted input also supported |
+
+The reproduction package includes original frozen checkpoints, preprocessing, fixed calibration thresholds and an evaluator without training. S2 supplies interval analysis and the retrospective XSS diagnostic for Raw188.
 
 ## Reproduce the reference results
 
-The separate reproduction companion, `ADFR-IoTFlow-V1-reproduction.zip`, is provided alongside the feature ZIP in the [ADFR-IoTFlow repository](https://github.com/finug/ADFR-IoTFlow) and the corresponding Zenodo deposit. It is not bundled inside the feature ZIP. Repository access and Zenodo file access are managed separately; access to one does not automatically grant access to the other. Obtain both archives from a location for which you have permission.
+Use the reproduction ZIP with the feature ZIP for original-checkpoint evaluation without training or optional refitting. Use S1 for five extraction examples, S2 for paired intervals and the retrospective XSS diagnostic, and S3 with Raw188 for complete packet-to-feature replay.
 
-Obtain the feature ZIP and the reproduction companion from the authorised download locations. Verify each file against the `SHA256SUMS.txt` supplied at its download location. Keep `ADFR-IoTFlow-V1.zip` unextracted, and extract the companion beside it:
+Obtain the feature ZIP and the reproduction companion from the dataset record or repository. Verify each file against the `SHA256SUMS.txt` supplied at its download location. Keep `ADFR-IoTFlow-V1.zip` unextracted, and extract the companion beside it:
 
 ```text
 work/
@@ -72,7 +86,7 @@ work/
     reference_results.json
 ```
 
-Follow the companion README for environment requirements and commands. The script checks the feature ZIP member hashes before fitting and scoring. It reproduces reference point estimates and score and decision digests for ten configurations; archived confidence intervals, original trained checkpoints, and raw-capture replay are outside this companion's scope. Exact floating-point agreement depends on the software build and hardware.
+Follow the companion README for environment requirements and commands. `evaluate_checkpoints.py` verifies the original checkpoints and stored preprocessing, applies frozen calibration thresholds, and checks score/decision digests and point results for ten configurations. `reproduce.py` separately supports optional refitting. Paired intervals and packet-to-feature replay are provided by S2 and S3. Exact floating-point agreement depends on the software build and hardware.
 
 ## Licence
 
@@ -81,7 +95,7 @@ https://creativecommons.org/licenses/by/4.0/
 
 Dataset creators: Fifto Nugroho and Hadhrami Ab Ghani.
 
-This licence covers the feature and label tables, session table, feature schema, and documentation included in this archive.
+CC BY 4.0 covers the feature and label tables, session metadata, schema, packet/event/mapping data and dataset documentation. S1-S3 code and dependency configuration are MIT; their included data, metadata and documentation are CC BY 4.0. See `LICENSING.md` and each package's file-level notices for the exact scope.
 
 The separate reproduction code and its software documentation are licensed under MIT, as specified in the reproduction package. The MIT licence does not replace the dataset CC BY 4.0 licence. Third-party dependencies retain their own licences.
 

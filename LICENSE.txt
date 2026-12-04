@@ -3,6 +3,4 @@ https://creativecommons.org/licenses/by/4.0/
 
 Dataset creators: Fifto Nugroho and Hadhrami Ab Ghani.
 
-This licence covers the feature and label tables, session table, feature schema, and documentation included in this archive.
-
-The separate reproduction software package is outside the scope of this notice.
+This notice applies to the dataset data and documentation identified as CC BY 4.0 in LICENSING.md and the file-level license notices within each archive. Code and dependency configuration identified as MIT retain that license. Reproduced license texts and external dependencies retain their own terms.
