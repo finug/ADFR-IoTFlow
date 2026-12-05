@@ -5,6 +5,13 @@ Dataset DOI: [10.5281/zenodo.24601995](https://doi.org/10.5281/zenodo.24601995).
 
 Fifto Nugroho and Hadhrami Ab Ghani
 
+**Affiliations**
+
+- Fifto Nugroho: Faculty of Computer Science, Universitas Bung Karno, Jakarta 10320, Indonesia
+- Hadhrami Ab Ghani: Faculty of Data Science and Computing, Universiti Malaysia Kelantan, Pengkalan Chepa, Kota Bharu 16100, Kelantan, Malaysia
+- Hadhrami Ab Ghani: Institute of Artificial Intelligence and Big Data, Universiti Malaysia Kelantan, Pengkalan Chepa, Kota Bharu 16100, Kelantan, Malaysia
+
+
 A controlled HTTP dataset for benchmarking XSS reflection and relay-side response substitution.
 
 | Split | Sessions | Benign | XSS | MITM |
