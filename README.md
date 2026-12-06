@@ -12,7 +12,9 @@ Fifto Nugroho and Hadhrami Ab Ghani
 - Hadhrami Ab Ghani: Institute of Artificial Intelligence and Big Data, Universiti Malaysia Kelantan, Pengkalan Chepa, Kota Bharu 16100, Kelantan, Malaysia
 
 
-A controlled HTTP dataset for benchmarking XSS reflection and relay-side response substitution.
+ADFR-IoTFlow is a dataset of 24,928 Hypertext Transfer Protocol (HTTP) transactions from 188 controlled client–relay–origin sessions, with 17 numeric features per transaction. It includes cross-site scripting (XSS) reflection, man-in-the-middle (MITM) response substitution, and benign reflections and authorised relay transformations. Paired packet and event records, transaction mappings, and reproduction tools support inspection of individual exchanges and grouped evaluation by session or block.
+
+The dataset name uses ADFR for Anomaly-Driven Feature Reweighting and IoT for the Internet of Things. The captures are scripted laboratory sessions, rather than measurements of a production IoT deployment.
 
 | Split | Sessions | Benign | XSS | MITM |
 | --- | ---: | ---: | ---: | ---: |
@@ -21,6 +23,8 @@ A controlled HTTP dataset for benchmarking XSS reflection and relay-side respons
 | Held-out evaluation | 128 | 15,360 | 1,344 | 1,344 |
 
 Each row represents one HTTP transaction. The three split CSVs contain numeric features and labels. The session and row fields form a join key. The session table supplies block and profile membership for grouped evaluation and lists the controlled scenario and family.
+
+M0 denotes the client-facing flow feature set. M1 combines M0 with response-comparison measurements from both relay legs; the HTTP extension supplies request/response features used by the XSS view.
 
 Use only the numeric fields for the selected observation view in feature_schema.json. XSS HTTP uses m0 and http_extension. MITM M0 uses m0. MITM M1 uses m0 and m1_extension, which require both sides of the relay. Use labels as outcomes and session/block/profile/scenario/family metadata for grouping and reporting. Fit on development. Select thresholds on calibration Benign, then score the held-out split once at the fixed operating point.
 
